@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cap2UI5</title>
+<title>cap2UI5 · Build SAPUI5 apps from your CAP backend</title>
 <meta name="description" content="Server-driven UI5 for CAP: a CAP plugin that hosts abap2UI5's own runtime. Write complete SAPUI5 apps as plain JavaScript classes in your CAP project - no separate frontend, no XML by hand, no manifest tuning.">
 <link rel="icon" href="logo.jpeg" type="image/jpeg">
 <style>
@@ -118,6 +118,22 @@
   .common span { color: var(--muted); }
   code { font-size: 0.9em; }
   footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+  main {max-width:72rem}
+  header {padding:2rem 0 1rem}
+  header img {width:3.25rem;height:3.25rem;border-radius:12px;vertical-align:middle}
+  header strong {margin-left:.5rem;font-size:1.3rem}
+  .demo {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border-radius:1rem;overflow:hidden;border:1px solid var(--line)}
+  .code {background:#151c32;color:#e5e9f4;min-width:0;padding:1.3rem}
+  .code button {float:right;background:#293754;color:white;border:1px solid #8794ab;border-radius:6px;padding:.4rem .8rem;cursor:pointer}
+  pre {margin:1rem 0 0;font:14px/1.5 monospace;overflow:auto}
+  .preview {display:grid;align-content:center;text-align:center;padding:1rem;color:#596272;background:white;font-size:14px}
+  iframe {width:100%;height:100px;border:0}
+  .paths {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .paths a {display:block;border-top:2px solid var(--accent);padding:1rem 0;text-decoration:none}
+  .paths span {display:block;color:var(--text);margin-top:.4rem}
+  .paths a:hover strong {text-decoration:underline}
+  @media(max-width:760px){.demo,.paths{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr}pre{font-size:12px}}
 </style>
 </head>
 <body>
@@ -130,16 +146,30 @@
     <a href="https://abap-util.github.io/">abap-util</a>
   </nav>
   <header>
-    <img src="logo.jpeg" alt="">
-    <h1>Server-driven UI5 <span>for CAP</span></h1>
-    <p class="lead">A CAP plugin that hosts abap2UI5&rsquo;s own runtime. Write complete SAPUI5 apps
-      as plain JavaScript classes in your CAP project&nbsp;&mdash; no separate frontend, no XML by
-      hand, no manifest tuning.</p>
+    <img src="logo.jpeg" alt=""><strong>cap2UI5</strong>
+    <h1>Build SAPUI5 apps entirely from <span>your CAP backend.</span></h1>
+    <p class="lead">One language. One project. No separate frontend.<br>Define views and events in JavaScript and keep your business logic in CAP services.</p>
     <div class="actions">
-      <a class="button" href="https://cap2ui5.github.io/docs/">Read the documentation</a>
-      <a class="button secondary" href="https://github.com/cap2UI5">View on GitHub</a>
+      <a class="button" href="/docs/guide/getting-started">Build your first app</a>
+      <a class="button secondary" href="/samples/#493">Explore the playground</a>
     </div>
   </header>
+  <section aria-labelledby="counter">
+    <h2 id="counter">Try a UI5 event</h2>
+    <div class="demo">
+      <div class="code"><button id="copy">Copy code</button><small>srv/apps/counter.js</small><pre id="snippet" tabindex="0">Loading JavaScript…</pre></div>
+      <div class="preview"><iframe title="Interactive counter" src="preview.html"></iframe>
+        <p>Click Add one to change the bound value. This preview runs in your browser. The same file in CAP runs on the server.</p>
+        <a href="counter.js" download>Download counter.js</a></div>
+    </div>
+  </section>
+  <section aria-labelledby="path"><h2 id="path">Choose a starting point</h2>
+    <div class="paths">
+      <a href="/docs/guide/getting-started"><strong>CAP developers ↗</strong><span>Add the plugin and run your first app.</span></a>
+      <a href="/docs/guide/migration-from-abap2ui5"><strong>ABAP developers ↗</strong><span>Move an abap2UI5 app to JavaScript.</span></a>
+      <a href="/docs/guide/agents"><strong>AI developers ↗</strong><span>Operate an app with MCP and hand writes to a human.</span></a>
+    </div>
+  </section>
 
   <section aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
@@ -157,7 +187,7 @@
       <li><div class="card">
         <h3><a href="https://github.com/cap2UI5/samples-stack">samples-stack</a></h3>
         <p>Apps that read an OData service and call a function module in an SAP system&nbsp;&ndash; mocked until one is configured.</p>
-        <span class="badge">In work</span>
+        <span class="badge">Local mocks available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/cap2UI5/docs">docs</a></h3>
@@ -180,10 +210,21 @@
   </section>
 
   <footer>
+    <a href="https://github.com/cap2UI5/cap2UI5/discussions">Discussions</a> ·
+    <a href="https://github.com/cap2UI5/.github/blob/main/ROADMAP.md">Roadmap</a> ·
     <a href="https://cap2ui5.github.io/docs/">Documentation</a> &middot;
     <a href="https://github.com/cap2UI5">github.com/cap2UI5</a> &middot;
     <a href="https://abap2UI5.org">abap2UI5</a>
   </footer>
 </main>
+<script type="module">
+const code=document.getElementById('snippet'), copy=document.getElementById('copy');
+code.textContent=await (await fetch('counter.js')).text();
+copy.onclick=async()=>{
+  try { await navigator.clipboard.writeText(code.textContent); copy.textContent='Copied'; }
+  catch { getSelection().selectAllChildren(code); copy.textContent='Code selected'; }
+  setTimeout(()=>copy.textContent='Copy code',1800);
+};
+</script>
 </body>
 </html>
