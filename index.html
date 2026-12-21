@@ -135,25 +135,31 @@
   .paths a:hover strong {text-decoration:underline}
   @media(max-width:760px){.demo,.paths{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr}pre{font-size:12px}}
 </style>
+<link rel="stylesheet" href="home.css">
+<meta property="og:title" content="cap2UI5 · SAPUI5 apps from your CAP backend">
+<meta property="og:image" content="https://cap2ui5.github.io/orders.png">
+<script type="module" src="orders.js"></script>
 </head>
 <body>
 <main>
-  <nav class="family" aria-label="Projects">
-    <a href="https://abap2ui5.github.io/">abap2UI5</a>
-    <a href="https://abap2ui5-addons.github.io/">abap2UI5-addons</a>
-    <a href="https://cap2ui5.github.io/" aria-current="page">cap2UI5</a>
-    <a href="https://abap-documents.github.io/">abap-documents</a>
-    <a href="https://abap-util.github.io/">abap-util</a>
+  <nav class="top" aria-label="Main">
+    <div class="brand"><img src="logo.jpeg" width="38" height="38" alt="">cap2UI5</div>
+    <div class="links"><a href="/docs/">Docs</a><a href="/samples/">Samples</a><a href="#walkthrough">Demo</a><a href="https://github.com/cap2UI5/cap2UI5">GitHub ↗</a></div>
   </nav>
   <header>
-    <img src="logo.jpeg" alt=""><strong>cap2UI5</strong>
-    <h1>Build SAPUI5 apps entirely from <span>your CAP backend.</span></h1>
-    <p class="lead">One language. One project. No separate frontend.<br>Define views and events in JavaScript and keep your business logic in CAP services.</p>
-    <div class="actions">
-      <a class="button" href="/docs/guide/getting-started">Build your first app</a>
-      <a class="button secondary" href="/samples/#493">Explore the playground</a>
+    <div>
+      <div class="kicker">Open source · SAP Cloud Application Programming Model</div>
+      <h1>Build SAPUI5 apps entirely from <span>your CAP backend.</span></h1>
+      <p class="lead">Write views and events in JavaScript or TypeScript. Use CAP services for data and permissions, and let AI agents hand decisions to people.</p>
+      <div class="actions"><a class="button" href="/samples/lab.html">Open code lab →</a><a class="button secondary" href="/docs/guide/getting-started">Build your first app</a></div>
+    </div>
+    <div class="stage">
+      <div class="row"><span class="stamp" id="role"></span><button id="reset">Reset ↺</button></div>
+      <div aria-live="polite"><h2 id="summary">Purchase orders</h2><div class="sheet" id="orders"></div><p id="note">A simulation of a human approval.</p></div>
+      <div class="row"><button id="advance">Filter orders</button><small>Local simulation</small></div>
     </div>
   </header>
+  <div class="tools"><code>npm add @cap2ui5/cds-plugin</code><a href="/docs/guide/versions">Stable 0.9.0 ↗</a><a href="/samples/">76 examples ↗</a><a href="/docs/guide/choose">Compare UI options ↗</a></div>
   <section aria-labelledby="counter">
     <h2 id="counter">Try a UI5 event</h2>
     <div class="demo">
@@ -171,6 +177,12 @@
     </div>
   </section>
 
+  <section class="tour" id="walkthrough">
+    <div><div class="kicker">21 seconds · Local mocks</div><h2>Follow a purchase order through CAP</h2>
+      <p>Filter orders, check the supplier, submit the request and approve it. The audit view shows the recorded decision.</p>
+      <a href="https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md#purchase-approvals">Run the workshop →</a></div>
+    <video controls playsinline preload="none" poster="orders.png" src="orders.mp4" aria-label="Silent walkthrough of the order list, supplier lookup, approval and audit log"></video>
+  </section>
   <section aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
     <ul class="grid">
@@ -181,7 +193,7 @@
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/cap2UI5/samples">samples</a></h3>
-        <p>The abap2UI5 samples as cap2UI5 apps, translated line by line from their ABAP originals.</p>
+        <p>The abap2UI5 samples as cap2UI5 apps, with a code lab and downloadable starters.</p>
         <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
@@ -215,6 +227,13 @@
     <a href="https://cap2ui5.github.io/docs/">Documentation</a> &middot;
     <a href="https://github.com/cap2UI5">github.com/cap2UI5</a> &middot;
     <a href="https://abap2UI5.org">abap2UI5</a>
+  <nav class="family" aria-label="Projects">
+    <a href="https://abap2ui5.github.io/">abap2UI5</a>
+    <a href="https://abap2ui5-addons.github.io/">abap2UI5-addons</a>
+    <a href="https://cap2ui5.github.io/" aria-current="page">cap2UI5</a>
+    <a href="https://abap-documents.github.io/">abap-documents</a>
+    <a href="https://abap-util.github.io/">abap-util</a>
+  </nav>
   </footer>
 </main>
 <script type="module">

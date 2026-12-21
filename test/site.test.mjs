@@ -1,0 +1,21 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+test("landing page ships its walkthrough and links to the lab",()=>{
+  const html=readFileSync("index.html","utf8");
+  for(const file of ["orders.png","orders.mp4","orders.js","home.css","preview.html","counter.js"]) {
+    assert.ok(html.includes(file) && existsSync(file),file);
+  }
+  assert.ok(html.includes("/samples/lab.html"));
+});
+test("handover precedes the human decision and resets",async()=>{
+  const nodes={};
+  globalThis.document={getElementById:id=>nodes[id]??={replaceChildren(...rows){this.rows=rows;}},createElement:()=>({append(){}})};
+  await import("../orders.js");
+  for(const title of ["Find open orders","Three matches","Review order","Pending approval","Decision recorded","Find open orders"]){
+    assert.equal(nodes.summary.textContent,title);
+    nodes.advance.onclick();
+  }
+  nodes.reset.onclick();
+  assert.equal(nodes.orders.rows.length,4);
+});
