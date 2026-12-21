@@ -12,20 +12,21 @@ h1{font-size:clamp(2.4rem,4.45vw,3.8rem);letter-spacing:-.055em;line-height:1.06
 .actions{justify-content:flex-start;gap:.7rem;margin:1.6rem 0 0}
 .actions .button{padding:.75rem 1.15rem;font-size:1rem}
 .kicker,.stamp{font:600 .75rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
-.stage{background:#12192b;color:#f0f3ff;border-radius:20px;box-shadow:0 20px 46px #14162f22;padding:1.5rem;position:relative;overflow:hidden}
-.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 98% 0%,#42518a77,transparent 58%);pointer-events:none}
+.stage{background:#fff5f5;color:#291d20;border-radius:20px;box-shadow:0 16px 42px #87223810;border:1px solid #efcdd2;padding:1.5rem;position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% -30%,#fce4e6 0 42%,transparent 42.2%);pointer-events:none}
 .stage>*{position:relative}
-.stamp{color:#92e1d0}
+.stamp{color:#a32138}
+.stage button:focus-visible{outline:3px solid #792037;outline-offset:3px}
 .stage h2{margin:1rem 0 .7rem;font-size:1.35rem}
 .stage .row{gap:.65rem;flex-wrap:wrap}
-.stage button{border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:7px;padding:.65rem 1rem;background:#98ead5;color:#142536}
-.stage #reset{font-size:.84rem;color:#c5cce4;background:transparent;padding:.3rem}
+.stage button{border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:7px;padding:.65rem 1rem;background:#bf3047;color:white}
+.stage #reset{font-size:.84rem;color:#762535;background:transparent;padding:.3rem}
 .stage button:hover{filter:brightness(.9);text-decoration:underline}
-.sheet{background:#fff;color:#161f35;border-radius:10px;padding:.35rem 1rem;font-size:.95rem}
-.sheet .row{padding:.7rem 0;border-bottom:1px solid #e8ebf3;font-variant-numeric:tabular-nums}
+.sheet{background:#fff;color:#291d20;border:1px solid #efd6da;border-radius:10px;padding:.35rem 1rem;font-size:.95rem}
+.sheet .row{padding:.7rem 0;border-bottom:1px solid #f1e4e6;font-variant-numeric:tabular-nums}
 .sheet .row:last-child{border-bottom:0}
-.sheet b{font-size:.85rem;color:#246352}
-.stage p{font-size:.92rem;color:#d4dcef;min-height:3.2em;margin:1rem 0}
+.sheet b{font-size:.85rem;color:#932438}
+.stage p{font-size:.92rem;color:#544447;min-height:3.2em;margin:1rem 0}
 .tools{border-block:1px solid var(--line);justify-content:space-between;flex-wrap:wrap;padding:1.2rem 0;gap:1rem}
 .tools code{overflow-wrap:anywhere}
 video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
