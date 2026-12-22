@@ -1,249 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cap2UI5 · Build UI5 apps from your CAP backend</title>
-<meta name="description" content="Server-driven UI5 for CAP: a CAP plugin that hosts abap2UI5's own runtime. Write complete UI5 apps as plain JavaScript classes in your CAP project - no separate frontend, no XML by hand, no manifest tuning.">
-<link rel="icon" href="logo.jpeg" type="image/jpeg">
-<style>
-  :root {
-    --bg: #ffffff;
-    --surface: #f7f4f4;
-    --text: #1f1a1b;
-    --muted: #645b5d;
-    --line: #e6dfe0;
-    --accent: #bf3047;
-    --badge-bg: #f1e9ea;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171314;
-      --surface: #211b1c;
-      --text: #f1ecec;
-      --muted: #b3a8aa;
-      --line: #3a3032;
-      --accent: #ea8188;
-      --badge-bg: #2f2628;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  main { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
-  a { color: var(--accent); }
-  .family { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 1.25rem 0; font-size: 0.95rem; }
-  .family a { color: var(--muted); font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; }
-  .family a:hover, .family a:focus-visible { color: var(--accent); }
-  .family a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
-  header { padding: 2.5rem 0 3rem; text-align: center; }
-  header img { width: 7rem; height: 7rem; }
-  h1 {
-    margin: 1.25rem 0 0;
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  h1 span { color: var(--accent); }
-  .lead {
-    max-width: 38rem;
-    margin: 1.25rem auto 0;
-    font-size: 1.15rem;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .button {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.7rem 1.4rem;
-    border-radius: 0.5rem;
-    background: #bf3047;
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .button:hover, .button:focus-visible { background: #992337; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
-  .actions .button { margin-top: 0; }
-  .button.secondary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
-  .button.secondary:hover, .button.secondary:focus-visible { background: var(--badge-bg); }
-  h2 { margin: 3rem 0 1.25rem; font-size: 1.5rem; letter-spacing: -0.01em; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--surface);
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .card:hover, .card:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  }
-  .card h3 { margin: 0; font-size: 1.15rem; }
-  .card h3 a { text-decoration: none; }
-  .card h3 a::after { content: ""; position: absolute; inset: 0; }
-  .card:hover h3 a, .card h3 a:focus-visible { text-decoration: underline; }
-  .card p { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
-  .badge {
-    align-self: flex-start;
-    padding: 0.1rem 0.6rem;
-    border-radius: 1rem;
-    background: var(--badge-bg);
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  .badge.ready { background: #bf3047; color: #fff; }
-  .common { margin: 0; padding: 0; list-style: none; }
-  .common li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
-  .common li:last-child { border-bottom: 1px solid var(--line); }
-  .common strong { display: block; }
-  .common span { color: var(--muted); }
-  code { font-size: 0.9em; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
-
-  main {max-width:72rem}
-  header {padding:2rem 0 1rem}
-  header img {width:3.25rem;height:3.25rem;border-radius:12px;vertical-align:middle}
-  header strong {margin-left:.5rem;font-size:1.3rem}
-  .demo {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border-radius:1rem;overflow:hidden;border:1px solid var(--line)}
-  .code {background:#fff6f6;color:#352529;min-width:0;padding:1.3rem}
-  .code button {float:right;background:#bf3047;color:white;border:1px solid #b42d41;border-radius:6px;padding:.4rem .8rem;cursor:pointer}
-  pre {margin:1rem 0 0;font:14px/1.5 monospace;overflow:auto}
-  .preview {display:grid;align-content:center;text-align:center;padding:1rem;color:#604d51;background:white;font-size:14px}
-  iframe {width:100%;height:100px;border:0}
-  .paths {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-  .paths a {display:block;border-top:2px solid var(--accent);padding:1rem 0;text-decoration:none}
-  .paths span {display:block;color:var(--text);margin-top:.4rem}
-  .paths a:hover strong {text-decoration:underline}
-  @media(max-width:760px){.demo,.paths{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr}pre{font-size:12px}}
-</style>
-<link rel="stylesheet" href="home.css">
-<meta property="og:title" content="cap2UI5 · UI5 apps from your CAP backend">
+<title>cap2UI5 · Build UI5 apps purely in JavaScript</title>
+<meta name="description" content="Write complete UI5 apps in JavaScript or TypeScript in your SAP CAP backend. Try a live UI5 example, design a form or translate an ABAP app.">
 <meta property="og:image" content="https://cap2ui5.github.io/orders.png">
+<link rel="icon" href="logo.jpeg">
+<link rel="stylesheet" href="home.css">
 <script type="module" src="orders.js"></script>
 </head>
 <body>
+<header><nav aria-label="Main"><a class="brand" href="/"><img src="logo.jpeg" width="38" height="38" alt="">cap2UI5</a>
+<details><summary>Get started</summary><div>
+<a href="/docs/guide/getting-started">For developers</a><a href="/docs/guide/managers">For managers</a><a href="/docs/guide/architects">For architects</a><a href="/docs/">Documentation</a></div></details>
+<a href="/samples/">Samples</a><a href="/samples/studio.html?tool=integrations">Integrations</a>
+<a href="/samples/lab.html">Playground</a><a href="/samples/studio.html?tool=layout">Layout Editor</a>
+<a href="/samples/studio.html?tool=builder">AI App Builder</a><a href="/samples/studio.html?tool=agent">AI Agent</a>
+<a href="https://github.com/cap2UI5/cap2UI5">GitHub ↗</a></nav></header>
 <main>
-  <nav class="top" aria-label="Main">
-    <div class="brand"><img src="logo.jpeg" width="38" height="38" alt="">cap2UI5</div>
-    <div class="links"><a href="/docs/">Docs</a><a href="/samples/">Samples</a><a href="#walkthrough">Demo</a><a href="https://github.com/cap2UI5/cap2UI5">GitHub ↗</a></div>
-  </nav>
-  <header>
-    <div>
-      <div class="kicker">Open source · SAP Cloud Application Programming Model</div>
-      <h1>Build UI5 apps entirely from <span>your CAP backend.</span></h1>
-      <p class="lead">Write views and events in JavaScript or TypeScript. Use CAP services for data and permissions, and let AI agents hand decisions to people.</p>
-      <div class="actions"><a class="button" href="/samples/lab.html">Open code lab →</a><a class="button secondary" href="/docs/guide/getting-started">Build your first app</a></div>
-    </div>
-    <div class="stage">
-      <div class="row"><span class="stamp" id="role"></span><button id="reset">Reset ↺</button></div>
-      <div aria-live="polite"><h2 id="summary">Purchase orders</h2><div class="sheet" id="orders"></div><p id="note">A simulation of a human approval.</p></div>
-      <div class="row"><button id="advance">Filter orders</button><small>Local simulation</small></div>
-    </div>
-  </header>
-  <div class="tools"><code>npm add @cap2ui5/cds-plugin</code><a href="/docs/guide/versions">Stable 0.10.0 ↗</a><a href="/samples/">76 examples ↗</a><a href="/docs/guide/choose">Compare UI options ↗</a></div>
-  <section aria-labelledby="counter">
-    <h2 id="counter">Try a UI5 event</h2>
-    <div class="demo">
-      <div class="code"><button id="copy">Copy code</button><small>srv/apps/counter.js</small><pre id="snippet" tabindex="0">Loading JavaScript…</pre></div>
-      <div class="preview"><iframe title="Interactive counter" src="preview.html"></iframe>
-        <p>Click Add one to change the bound value. This preview runs in your browser. The same file in CAP runs on the server.</p>
-        <a href="counter.js" download>Download counter.js</a></div>
-    </div>
-  </section>
-  <section aria-labelledby="path"><h2 id="path">Choose a starting point</h2>
-    <div class="paths">
-      <a href="/docs/guide/getting-started"><strong>CAP developers ↗</strong><span>Add the plugin and run your first app.</span></a>
-      <a href="/docs/guide/migration-from-abap2ui5"><strong>ABAP developers ↗</strong><span>Move an abap2UI5 app to JavaScript.</span></a>
-      <a href="/docs/guide/agents"><strong>AI developers ↗</strong><span>Operate an app with MCP and hand writes to a human.</span></a>
-    </div>
-  </section>
-
-  <section class="tour" id="walkthrough">
-    <div><div class="kicker">21 seconds · Local mocks</div><h2>Follow a purchase order through CAP</h2>
-      <p>Filter orders, check the supplier, submit the request and approve it. The audit view shows the recorded decision.</p>
-      <a href="https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md#purchase-approvals">Run the workshop →</a></div>
-    <video controls playsinline preload="none" poster="orders.png" src="orders.mp4" aria-label="Silent walkthrough of the order list, supplier lookup, approval and audit log"></video>
-  </section>
-  <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-    <ul class="grid">
-      <li><div class="card">
-        <h3><a href="https://github.com/cap2UI5/cap2UI5">cap2UI5</a></h3>
-        <p>The CAP plugin <code>@cap2ui5/cds-plugin</code>, the ABAP-to-JavaScript translator <code>abap2js</code> and an MCP endpoint for agents.</p>
-        <span class="badge ready">Available</span>
-      </div></li>
-      <li><div class="card">
-        <h3><a href="https://github.com/cap2UI5/samples">samples</a></h3>
-        <p>The abap2UI5 samples as cap2UI5 apps, with a code lab and downloadable starters.</p>
-        <span class="badge ready">Available</span>
-      </div></li>
-      <li><div class="card">
-        <h3><a href="https://github.com/cap2UI5/samples-stack">samples-stack</a></h3>
-        <p>Apps that read an OData service and call a function module in an SAP system&nbsp;&ndash; mocked until one is configured.</p>
-        <span class="badge">Local mocks available</span>
-      </div></li>
-      <li><div class="card">
-        <h3><a href="https://github.com/cap2UI5/docs">docs</a></h3>
-        <p>The documentation: quickstart, guide, API and the way from an ABAP app to a cap2UI5 app.</p>
-        <span class="badge ready">Available</span>
-      </div></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="common">
-    <h2 id="common">What they have in common</h2>
-    <ul class="common">
-      <li><strong>It is abap2UI5</strong>
-        <span>The backend is abap2UI5&rsquo;s own code, transpiled to JavaScript: frontend, backend and protocol come from one release.</span></li>
-      <li><strong>One npm package</strong>
-        <span><code>npm add @cap2ui5/cds-plugin</code>, then <code>cds watch</code>. Apps, sessions and authorization are your CAP project&rsquo;s own.</span></li>
-      <li><strong>MIT licence</strong>
-        <span>Free to use, also in commercial products.</span></li>
-    </ul>
-  </section>
-
-  <footer>
-    <a href="https://github.com/cap2UI5/cap2UI5/discussions">Discussions</a> ·
-    <a href="https://github.com/cap2UI5/.github/blob/main/ROADMAP.md">Roadmap</a> ·
-    <a href="https://cap2ui5.github.io/docs/">Documentation</a> &middot;
-    <a href="https://github.com/cap2UI5">github.com/cap2UI5</a> &middot;
-    <a href="https://abap2UI5.org">abap2UI5</a>
-  <nav class="family" aria-label="Projects">
-    <a href="https://abap2ui5.github.io/">abap2UI5</a>
-    <a href="https://abap2ui5-addons.github.io/">abap2UI5-addons</a>
-    <a href="https://cap2ui5.github.io/" aria-current="page">cap2UI5</a>
-    <a href="https://abap-documents.github.io/">abap-documents</a>
-    <a href="https://abap-util.github.io/">abap-util</a>
-  </nav>
-  </footer>
+<section class="hero">
+<div><small>Open source · SAP CAP</small>
+<h1>Build UI5 apps purely in <span>JavaScript.</span></h1>
+<p>Write complete UI5 apps in JavaScript or TypeScript in your CAP backend. Keep the view, event handlers and business logic in one project.</p>
+<div class="actions"><a class="cta" href="/samples/lab.html">Try the playground →</a><a class="outline" href="/docs/guide/getting-started">Install with npm</a></div>
+<p class="hint">The playground runs in your browser. No SAP system required.</p>
+</div>
+<article class="example">
+<div class="bar"><b>JavaScript</b><a href="hello.js" download>Download file ↓</a></div>
+<pre><code><i>if</i> (client.<b>check_on_event</b>(<em>"GREET"</em>)) {
+  this.greeting = <em>`Hello ${this.name}!`</em>;
+}</code></pre>
+<div class="bar"><b>Interactive UI5 preview</b><a href="/samples/lab.html#id=494">Edit sample 494 ↗</a></div>
+<iframe title="Interactive greeting" src="preview.html"></iframe>
+<p class="hint">Change the name and press Say hello to update the bound text.</p>
+</article>
+</section>
+<div class="facts">
+<a href="/samples/"><b>76</b> sample apps</a>
+<a href="https://www.npmjs.com/package/@cap2ui5/cds-plugin" id="downloads"><b>npm</b> package</a>
+<a href="/docs/guide/versions"><b>Stable 0.10.0</b> Node 22+ · CAP 9+</a>
+<a href="https://github.com/cap2UI5/cap2UI5/blob/main/LICENSE"><b>MIT</b> license</a>
+</div>
+<section><h2>Get started</h2><div class="cards">
+<a href="/docs/guide/getting-started"><b>For developers</b>Install the plugin, handle a click and read a CAP entity.</a>
+<a href="/docs/guide/managers"><b>For managers</b>Choose a pilot, estimate costs and plan a team review.</a>
+<a href="/docs/guide/architects"><b>For architects</b>Trace a request and compare CAP, Fiori elements and ABAP options.</a>
+</div></section>
+<section><h2>Explore online</h2><div class="cards">
+<a href="/samples/"><b>Samples</b>Find a control, compare the ABAP original and download a CAP project.</a>
+<a href="/samples/lab.html"><b>Playground</b>Run JavaScript or TypeScript and inspect the XML, model and events.</a>
+<a href="/samples/studio.html?tool=layout"><b>Layout Editor</b>Arrange UI5 controls, try the form and export JavaScript.</a>
+<a href="/samples/studio.html?tool=convert"><b>ABAP Converter</b>Translate a class in your browser using the same translator as the CLI.</a>
+<a href="/samples/studio.html?tool=builder"><b>AI App Builder</b>Describe a form, refine the layout and export a runnable starter.</a>
+<a href="/samples/studio.html?tool=agent"><b>AI Agent</b>Give an assistant an order search and review its selection.</a>
+</div></section>
+<section id="walkthrough">
+<h2>Follow a purchase order through CAP</h2>
+<p>Try a local simulation or watch the UI5 app with mock services.</p>
+<div class="tour">
+<article class="stage">
+<div class="bar"><small id="role"></small><button id="reset">Reset ↺</button></div>
+<div aria-live="polite"><h3 id="summary">Purchase orders</h3><div id="orders"></div><p id="note"></p></div>
+<button class="cta" id="advance">Filter orders</button>
+</article>
+<div><video controls playsinline preload="none" poster="orders.png" src="orders.mp4" aria-label="Silent walkthrough showing supplier lookup, approval and the audit log"></video>
+<a href="https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md#purchase-approvals">Run the approval workshop →</a></div>
+</div></section>
+<section><h2>Ecosystem</h2><div class="cards">
+<a href="/samples/studio.html?tool=integrations"><b>Integration Explorer</b>Simulate OData, RFC, HANA and workflow requests.</a>
+<a href="https://github.com/cap2UI5/samples-stack"><b>Integration projects</b>Run the mocks in CAP, then connect a test system.</a>
+<a href="https://abap2ui5.github.io/"><b>abap2UI5 ↗</b>Explore the ABAP framework that powers the CAP plugin.</a>
+</div></section>
 </main>
+<footer><nav aria-label="Community"><strong>Community</strong><a href="https://github.com/cap2UI5">GitHub</a>
+<a href="https://github.com/cap2UI5/cap2UI5/discussions">Discussions</a>
+<a href="https://community.sap.com/">SAP Community ↗</a><a href="https://github.com/cap2UI5/.github/blob/main/ROADMAP.md">Roadmap</a>
+<a href="/docs/guide/tools">Tool guide</a><a href="counter.js" download>Download counter.js</a><a href="https://abap2ui5.github.io/">Switch to ABAP ↗</a></nav></footer>
 <script type="module">
-const code=document.getElementById('snippet'), copy=document.getElementById('copy');
-code.textContent=await (await fetch('counter.js')).text();
-copy.onclick=async()=>{
-  try { await navigator.clipboard.writeText(code.textContent); copy.textContent='Copied'; }
-  catch { getSelection().selectAllChildren(code); copy.textContent='Code selected'; }
-  setTimeout(()=>copy.textContent='Copy code',1800);
-};
-</script>
-</body>
-</html>
+const menu=document.querySelector("details");
+document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus()}});
+fetch("https://api.npmjs.org/downloads/point/last-month/@cap2ui5/cds-plugin",{referrerPolicy:"no-referrer"})
+  .then(r=>r.json()).then(data=>{
+    if(!Number.isInteger(data.downloads))return;
+    const link=document.querySelector("#downloads");
+    link.firstChild.textContent=data.downloads.toLocaleString("en");
+    link.lastChild.textContent=" npm downloads · last month";
+    link.title=data.start+" – "+data.end;
+  }).catch(()=>{});
+</script></body></html>
