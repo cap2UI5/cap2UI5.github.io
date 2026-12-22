@@ -31,3 +31,9 @@ test("status is linked, uses the portal and can render before the gallery deploy
   for(const path of ["/samples/coverage.json","/samples/migrate.html","/docs/guide/versions","docs/parallel.md"])
     assert.ok(status.includes(path));
 });
+
+test("the homepage connects the interactive starter, delivery guide and generated API",()=>{
+  const home=readFileSync("index.html","utf8");
+  for(const target of ["/samples/lab.html#id=494","/docs/guide/delivery","/docs/api/generated"])
+    assert.ok(home.includes(target));
+});
