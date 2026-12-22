@@ -21,3 +21,13 @@ test("handover precedes the human decision and resets",async()=>{
   nodes.reset.onclick();
   assert.equal(nodes.orders.rows.length,4);
 });
+
+test("status is linked, uses the portal and can render before the gallery deploys",()=>{
+  const home=readFileSync("index.html","utf8");
+  const status=readFileSync("status.html","utf8");
+  const nav=/<nav class="portal".*?<\/nav>/s;
+  assert.ok(home.includes("/status.html"));
+  assert.equal(status.match(nav)[0],home.match(nav)[0]);
+  for(const path of ["/samples/coverage.json","/samples/migrate.html","/docs/guide/versions","docs/parallel.md"])
+    assert.ok(status.includes(path));
+});
