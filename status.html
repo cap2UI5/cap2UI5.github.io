@@ -36,12 +36,16 @@ th,td{text-align:right;border-bottom:1px solid var(--border);padding:.7rem .2rem
 <p id="migration">See the <a href="/samples/migrate.html">migration report</a> for coverage.</p>
 <a href="/samples/migrate.html">Translate a project →</a>
 <h2>PostgreSQL load test</h2>
+<section id="metrics" style="overflow-x:auto" aria-label="CI performance"></section>
+<h3>Local baseline</h3>
 <p>Recorded local baseline with 100 users sharing a draft database. These measurements describe the published runtime on the test machine.</p>
 <table><thead><tr><th>Processes</th><th>Req/s</th><th>p95</th><th>p99</th></tr></thead>
 <tbody><tr><th>1</th><td>20.7</td><td>5954 ms</td><td>6330 ms</td></tr>
 <tr><th>4</th><td>76.8</td><td>1621 ms</td><td>1869 ms</td></tr></tbody></table>
 <p><a href="https://github.com/cap2UI5/cap2UI5/blob/main/docs/parallel.md">Method and full results</a> · <a href="https://github.com/cap2UI5/.github/blob/main/ROADMAP.md">Roadmap</a></p>
 </main><script type="module">
+import {showLoad} from "./load-report.mjs";
+showLoad(document.querySelector("#metrics")).catch(()=>{document.querySelector("#metrics").textContent="CI measurements unavailable. See the baseline below."});
 try {
   const {results}=await (await fetch("/samples/coverage.json")).json();
   document.querySelector("#migration").textContent=results.filter(r=>r.translated).length+
